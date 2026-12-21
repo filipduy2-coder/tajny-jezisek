@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tajný Ježíšek 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <script>try { if (localStorage.getItem("tj_rezim") === "svetly") document.documentElement.className = "svetly po" } catch (e) { }</script>
+</head>
+
+<body>
+  <div class="obloha" aria-hidden="true">
+    <div class="nebe-noc"></div>
+    <div class="nebe-den"></div>
+    <div class="svit"></div>
+    <div class="mesic"></div>
+    <div class="slunce"></div>
+    <div class="krajina-noc"></div>
+    <div class="krajina-den"></div>
+  </div>
+  <button type="button" id="rezim" aria-pressed="false">☀ Světlý režim</button>
+  <canvas id="snih" aria-hidden="true"></canvas>
+  <div class="snih-stav"><span id="snihTxt">Sníh na zemi: 0 %</span><button type="button" class="ghost"
+      id="snihBtn">Zavolat buldozer</button></div>
+  <header>
+    <h1>Tajný Ježíšek 2026</h1>
+    <p>Vánoční losování dárků pro rodinu, kolegy i kamarády</p>
+    <div class="count" id="count" role="timer" aria-label="Odpočet do Štědrého večera">
+      <div><b id="d">0</b><span>dnů</span></div>
+      <div><b id="h">00</b><span>hodin</span></div>
+      <div><b id="m">00</b><span>minut</span></div>
+      <div><b id="s">00</b><span>sekund</span></div>
+    </div>
+    <div id="done">Veselé Vánoce! Je čas rozbalovat dárky. 🎄</div>
+    <p style="margin-top:18px">Do Štědrého večera 24. 12. 2026 v 18:00</p>
+  </header>
+  <main>
+    <section id="ucastnici">
+      <h2>Kdo si dává dárky</h2>
+      <p class="hint">Přidejte všechny účastníky. Seznam se ukládá v tomto prohlížeči.</p>
+      <form id="fPeople"><input id="name" placeholder="Jméno účastníka" maxlength="40" autocomplete="off"
+          aria-label="Jméno účastníka"><button type="submit">Přidat jméno</button></form>
+      <p class="msg" id="msgPeople" role="status"></p>
+      <ul id="people"></ul>
+    </section>
+
+    <section id="vyjimky">
+      <h2>Výjimky</h2>
+      <p class="hint">Například partneři nebo sourozenci, kteří si dárky nechtějí dávat navzájem.</p>
+      <form id="fEx">
+        <select id="exA" aria-label="Kdo"></select>
+        <select id="exB" aria-label="Nesmí vylosovat koho"></select>
+        <button type="submit">Přidat výjimku</button>
+      </form>
+      <label class="chk"><input type="checkbox" id="exBoth" style="flex:0 0 auto;min-width:0" checked> Platí i
+        naopak</label>
+      <p class="msg" id="msgEx" role="status"></p>
+      <ul id="exList"></ul>
+    </section>
+
+    <section id="losovani">
+      <h2>Losování</h2>
+      <p class="hint">Nikdo nevytáhne sám sebe ani zakázanou osobu. Výsledek zůstane skrytý, dokud si ho každý neodhalí.
+      </p>
+      <div class="row"><button class="red" id="btnDraw">Vylosovat dvojice</button><button class="ghost"
+          id="btnReset">Zrušit losování</button></div>
+      <p class="msg" id="msgDraw" role="status"></p>
+    </section>
+
+    <section id="odhaleni">
+      <h2>Odhalení</h2>
+      <p class="hint">Vyberte své jméno a ukažte si, koho obdarováváte. Pak kartičku skryjte a předejte zařízení
+        dalšímu.</p>
+      <div class="row"><select id="who" aria-label="Vaše jméno"></select><button id="btnShow">Ukázat můj
+          výsledek</button></div>
+      <p class="msg" id="msgReveal" role="status"></p>
+      <div class="stage">
+        <div class="card" id="card" aria-live="polite">
+          <small id="cardFor"></small>
+          <div class="who" id="cardWho"></div>
+          <small>Dárek tajně vyberte a nikomu to neprozraďte. 🎁</small>
+          <div class="row" style="margin-top:18px"><button id="btnCopy">Zkopírovat vzkaz</button><button class="red"
+              id="btnHide">Skrýt a předat dál</button></div>
+        </div>
+      </div>
+      <p class="hint" style="margin-top:18px">Odhaleno: <span id="revCount">0</span> z <span id="revTotal">0</span>.
+        <button class="ghost" id="btnRevReset" style="padding:3px 10px;font-size:.85rem">Obnovit odhalování</button></p>
+    </section>
+
+    <section class="rules" id="pravidla">
+      <h2>Pravidla výměny dárků</h2>
+      <p>Každý z účastníků obdarovává <strong>právě jednoho člověka</strong> a sám dostane dárek od právě jednoho jiného
+        účastníka. Kdo koho obdarovává, je tajemství až do rozbalování dárků.</p>
+      <p>Domluvte si předem <strong>částku</strong>, třeba 300 až 500 Kč. Důležitější než cena je nápad: dárek by měl
+        odpovídat zájmům obdarovaného. Hodí se i drobnost vyrobená vlastníma rukama nebo zážitek.</p>
+      <p>Dárky zabalte, podepište je jen značkou, třeba „od Ježíška“, a položte pod stromeček. Při rozbalování se můžete
+        hrát na detektivy a hádat, kdo je kdo. Prozrazení je až na konci večera.</p>
+    </section>
+  </main>
+  <footer>
+    Autor: Vu Duy Anh Quan · 2026 · vytvořeno s AI nástrojem Claude (Anthropic, model Claude Sonnet 5.5) · zhruba 7 promptů
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="snih.js"></script>
+  <script src="rezim.js"></script>
+</body>
+
+</html>
