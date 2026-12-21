@@ -37,3 +37,8 @@ Claude Sonnet 5.5 (Anthropic)
 - Soubory: `index.html`, `style.css`, `script.js` (aplikace), `snih.js` (sněžení a buldozer), `rezim.js` (světlý/tmavý režim), `nebe-*.svg`, `krajina-*.svg`. Žádné externí knihovny, funguje offline z disku.
 - Losování používá zpětné prohledávání s náhodným pořadím, takže vždy najde platné řešení, pokud existuje.
 - Výsledky se ukládají do `localStorage`; při změně účastníků nebo výjimek se losování automaticky zruší.
+
+## Opravení chyby
+> Opravu je dělané ručně
+>
+> - Změna minimálního počtu účastníka ze 2 na 3.

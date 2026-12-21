@@ -118,7 +118,7 @@
     $("btnRevReset").disabled = !draw || !revealed.length;
   }
   $("btnDraw").onclick = function () {
-    if (people.length < 2) { msg("msgDraw", "Pro losování jsou potřeba alespoň dva účastníci.", "err"); return }
+    if (people.length < 3) { msg("msgDraw", "Pro losování jsou potřeba alespoň tři účastníci.", "err"); return }
     if (draw && !confirm("Losování už proběhlo. Opravdu ho chcete provést znovu? Původní výsledky se ztratí.")) return;
     var r = solve();
     if (!r) { msg("msgDraw", "S těmito výjimkami se losovat nedá. Zkuste některé výjimky smazat.", "err"); return }
